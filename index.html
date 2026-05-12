@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali's Inner Peace</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            font-family: "Segoe UI", Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .garden {
+            display: flex;
+            gap: 45px;
+            margin-bottom: 50px;
+            align-items: flex-end;
+        }
+
+        .flower {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .flower:hover {
+            transform: translateY(-5px);
+        }
+
+        .head {
+            position: relative;
+            width: 35px;
+            height: 48px;
+            z-index: 2;
+        }
+
+        .petal {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50% 50% 15% 15% / 85% 85% 15% 15%;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .f1 .petal {
+            background: #ff4d6d;
+        }
+
+        .f2 .petal {
+            background: #7209b7;
+        }
+
+        .f3 .petal {
+            background: #4361ee;
+        }
+
+        .petal.left {
+            transform: rotate(-10deg);
+            left: -10px;
+            filter: brightness(1.1);
+        }
+
+        .petal.center {
+            z-index: 3;
+        }
+
+        .petal.right {
+            transform: rotate(10deg);
+            right: -10px;
+            filter: brightness(0.9);
+        }
+
+        .bloom .petal.left {
+            transform: rotate(-40deg) translateX(-15px);
+        }
+
+        .bloom .petal.right {
+            transform: rotate(40deg) translateX(15px);
+        }
+
+        .stem {
+            width: 4px;
+            height: 70px;
+            background: #40916c;
+            margin: 0 auto;
+            border-radius: 4px;
+        }
+
+        .card {
+            text-align: center;
+            max-width: 700px;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #2b2d42;
+            font-size: 1.8rem;
+            margin: 0 0 15px 0;
+            font-weight: 800;
+        }
+
+        #wisdom-text {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            min-height: 80px;
+            transition: opacity 0.4s;
+        }
+
+        .btn {
+            margin-top: 25px;
+            background: #2b2d42;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            background: #ff4d6d;
+            transform: scale(1.05);
+        }
+
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: burst 1.2s ease-out forwards;
+        }
+
+        @keyframes burst {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(var(--x), var(--y)) scale(0);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="garden">
+        <div class="flower f1" onclick="bloomEffect(this)">
+            <div class="head">
+                <div class="petal left"></div>
+                <div class="petal center"></div>
+                <div class="petal right"></div>
+            </div>
+            <div class="stem"></div>
+        </div>
+        <div class="flower f2" onclick="bloomEffect(this)">
+            <div class="head">
+                <div class="petal left"></div>
+                <div class="petal center"></div>
+                <div class="petal right"></div>
+            </div>
+            <div class="stem"></div>
+        </div>
+        <div class="flower f3" onclick="bloomEffect(this)">
+            <div class="head">
+                <div class="petal left"></div>
+                <div class="petal center"></div>
+                <div class="petal right"></div>
+            </div>
+            <div class="stem"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h1> Ali</h1>
+        <p id="wisdom-text">Ali, you are a kind and good person, and I believe you can do great things.</p>
+        <button class="btn" onclick="bloomAll()">Refresh My Spirit</button>
+    </div>
+
+    <script>
+        const messages = [
+            "Ali, you are a kind and good person, and I believe you can do great things.",
+            "Keep going even when it is hard because you are stronger than you think.",
+            "You have a good heart that will bring you success in life.",
+            "Don't give up because every small step you take is progress.",
+            "Stay positive and your effort will bring you better days.",
+            "You are doing well, so keep focusing and improving every day.",
+            "Believe in yourself because you have the power to change your future.",
+            "Hard times will pass, but your strength will stay with you."
+        ];
+
+        let currentMessageIndex = 0;
+
+        function bloomEffect(el) {
+            el.classList.add("bloom");
+
+            const text = document.getElementById("wisdom-text");
+            text.style.opacity = 0;
+            setTimeout(() => {
+                currentMessageIndex = (currentMessageIndex + 1) % messages.length;
+                text.innerText = messages[currentMessageIndex];
+                text.style.opacity = 1;
+            }, 400);
+
+            const particles = ["*", "+", "o", "."];
+
+            for (let i = 0; i < 12; i++) {
+                const p = document.createElement("div");
+                p.className = "particle";
+                p.innerText = particles[Math.floor(Math.random() * particles.length)];
+                p.style.left = el.offsetLeft + 15 + "px";
+                p.style.top = el.offsetTop + "px";
+
+                const x = (Math.random() - 0.5) * 200;
+                const y = (Math.random() - 0.5) * 200;
+                p.style.setProperty("--x", `${x}px`);
+                p.style.setProperty("--y", `${y}px`);
+
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 1200);
+            }
+
+            setTimeout(() => el.classList.remove("bloom"), 2500);
+        }
+
+        function bloomAll() {
+            const flowers = document.querySelectorAll(".flower");
+            flowers.forEach((flower, index) => {
+                setTimeout(() => bloomEffect(flower), index * 200);
+            });
+        }
+    </script>
+</body>
+</html>
